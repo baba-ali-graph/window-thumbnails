@@ -22,9 +22,8 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const SLIDE_DURATION_MS  = 250;
-const HOT_ZONE_WIDTH_PX  = 4;
-const LIST_HEIGHT_FACTOR = 0.80; // max fraction of usable area
+const SLIDE_DURATION_MS = 250;
+const HOT_ZONE_WIDTH_PX = 4;
 
 export class SlidingPanel {
     constructor(settings) {
@@ -143,15 +142,16 @@ export class SlidingPanel {
             reactive: true,
         });
 
-        // Scroll view fills whatever height the panel has.
-        // Height of the panel (= viewport) is set dynamically in
-        // _applyScrollViewHeight(); content overflows → mouse-wheel scrolls.
+        // Scroll view: viewport height is set explicitly in _applyScrollViewHeight().
+        // EXTERNAL policy keeps the scrollbar widget out of the tree entirely
+        // while still honouring scroll events — content taller than the viewport
+        // is reachable via mouse-wheel / touchpad.
         this._scrollView = new St.ScrollView({
             style_class: 'wtp-scroll',
             x_expand: true,
-            y_expand: true,
+            y_expand: false,
             hscrollbar_policy: St.PolicyType.NEVER,
-            vscrollbar_policy: St.PolicyType.NEVER,
+            vscrollbar_policy: St.PolicyType.EXTERNAL,
         });
 
         this._list = new St.BoxLayout({
@@ -225,9 +225,10 @@ export class SlidingPanel {
     }
 
     /**
-     * Resize the panel to min(content, 80% of usable area) and re-centre it
-     * vertically below the GNOME top bar. The scroll view fills the panel via
-     * y_expand:true, so content taller than the panel overflows and scrolls.
+     * Set the panel to a fixed percentage of the usable screen height (below
+     * the top bar), as configured by the user. Content taller than this height
+     * scrolls inside the viewport; shorter content leaves empty space at the
+     * bottom. The panel is re-centred vertically every time this runs.
      */
     _applyScrollViewHeight() {
         if (!this._panel) return;
@@ -235,15 +236,14 @@ export class SlidingPanel {
         const monitor  = Main.layoutManager.primaryMonitor;
         const topBarH  = Main.layoutManager.panelBox?.height ?? 0;
         const usableH  = monitor.height - topBarH;
-        const maxH     = Math.round(usableH * LIST_HEIGHT_FACTOR);
 
-        const [, natH] = this._list.get_preferred_height(-1);
-        const contentH = Math.max(1, Math.min(natH, maxH));
+        const pct      = this._settings.get_int('panel-height-percent') / 100;
+        const panelH   = Math.max(1, Math.round(usableH * pct));
 
-        this._panel.height = contentH;
+        this._scrollView.height = panelH;
+        this._panel.height      = panelH;
 
-        // Re-centre in the usable area (below the top bar).
-        const centreY = monitor.y + topBarH + Math.round((usableH - contentH) / 2);
+        const centreY = monitor.y + topBarH + Math.round((usableH - panelH) / 2);
         this._panel.set_y(centreY);
     }
 
@@ -272,9 +272,8 @@ export class SlidingPanel {
         const topBarH = Main.layoutManager.panelBox?.height ?? 0;
         const usableH = monitor.height - topBarH;
 
-        // Use an initial placeholder height; _applyScrollViewHeight will
-        // update it once items are loaded.
-        const initH   = Math.round(usableH * LIST_HEIGHT_FACTOR);
+        const pct     = this._settings.get_int('panel-height-percent') / 100;
+        const initH   = Math.max(1, Math.round(usableH * pct));
         const centreY = monitor.y + topBarH + Math.round((usableH - initH) / 2);
 
         this._panel.set_position(this._geometry().offscreenX, centreY);

@@ -64,6 +64,19 @@ export default class WindowThumbnailPanelPrefs extends ExtensionPreferences {
             settings.set_int('edge-spacing', edgeSpacingRow.value));
         panelGroup.add(edgeSpacingRow);
 
+        // Panel height
+        const heightRow = new Adw.SpinRow({
+            title: 'Panel Height',
+            subtitle: 'Visible panel height as % of usable screen height — content scrolls when taller',
+            adjustment: new Gtk.Adjustment({
+                lower: 30, upper: 95, step_increment: 5, page_increment: 10,
+                value: settings.get_int('panel-height-percent'),
+            }),
+        });
+        heightRow.connect('notify::value', () =>
+            settings.set_int('panel-height-percent', heightRow.value));
+        panelGroup.add(heightRow);
+
         // Thumbnail scale
         const scaleRow = new Adw.SpinRow({
             title: 'Thumbnail Size',

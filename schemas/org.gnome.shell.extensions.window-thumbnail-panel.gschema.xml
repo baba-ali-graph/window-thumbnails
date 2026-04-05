@@ -39,6 +39,12 @@
       <description>Keyboard shortcut to show/hide the thumbnail panel.</description>
     </key>
 
+    <key type="i" name="panel-height-percent">
+      <default>65</default>
+      <summary>Panel height as % of usable screen height</summary>
+      <description>Fixed height of the visible panel area (30–95 %). Content taller than this scrolls.</description>
+    </key>
+
     <key type="i" name="hide-delay-ms">
       <default>400</default>
       <summary>Auto-hide delay in milliseconds</summary>
