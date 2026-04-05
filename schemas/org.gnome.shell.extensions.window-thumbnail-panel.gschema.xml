@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.window-thumbnail-panel"
+          path="/org/gnome/shell/extensions/window-thumbnail-panel/">
+
+    <key type="s" name="panel-side">
+      <default>'right'</default>
+      <summary>Panel side</summary>
+      <description>Which screen edge the panel appears on: 'left' or 'right'.</description>
+    </key>
+
+    <key type="i" name="panel-width">
+      <default>256</default>
+      <summary>Panel width in pixels</summary>
+      <description>Width of the thumbnail panel (180–400 px).</description>
+    </key>
+
+    <key type="i" name="thumbnail-scale">
+      <default>65</default>
+      <summary>Thumbnail scale percent</summary>
+      <description>Thumbnail width as a percentage of the panel width (40–95).</description>
+    </key>
+
+    <key type="i" name="inactive-thumbnail-opacity">
+      <default>100</default>
+      <summary>Inactive thumbnail opacity percent</summary>
+      <description>Opacity of thumbnails that are not the focused window (0–100). Default 100 = fully opaque.</description>
+    </key>
+
+    <key type="i" name="edge-spacing">
+      <default>8</default>
+      <summary>Edge spacing in pixels</summary>
+      <description>Gap between the thumbnail surface and the screen edge (0–32 px).</description>
+    </key>
+
+    <key type="as" name="toggle-shortcut">
+      <default><![CDATA[['<Super><Shift>w']]]></default>
+      <summary>Toggle shortcut</summary>
+      <description>Keyboard shortcut to show/hide the thumbnail panel.</description>
+    </key>
+
+    <key type="i" name="hide-delay-ms">
+      <default>400</default>
+      <summary>Auto-hide delay in milliseconds</summary>
+      <description>How long to wait after the pointer leaves before hiding the panel (0–2000 ms).</description>
+    </key>
+
+    <!-- Kept for schema compatibility; no longer surfaced in UI -->
+    <key type="b" name="show-title">
+      <default>false</default>
+      <summary>Show window title (unused)</summary>
+      <description>Reserved for future use.</description>
+    </key>
+
+    <!-- Kept for schema compatibility; background is always transparent -->
+    <key type="i" name="background-opacity">
+      <default>0</default>
+      <summary>Background opacity (unused)</summary>
+      <description>Reserved for future use.</description>
+    </key>
+
+  </schema>
+</schemalist>

@@ -1,0 +1,9 @@
+{
+  "name": "Window Thumbnail Panel",
+  "description": "Live thumbnails of current workspace windows in a collapsible side panel. Slide in via hotkey or edge hover.",
+  "uuid": "window-thumbnail-panel@local",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "version": 1,
+  "settings-schema": "org.gnome.shell.extensions.window-thumbnail-panel",
+  "url": ""
+}
