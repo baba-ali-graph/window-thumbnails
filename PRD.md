@@ -283,3 +283,7 @@ Built with `Adw.PreferencesPage` and `Adw.PreferencesGroup` (GNOME 45+ Adwaita p
 - Window close button on thumbnail hover.
 - Search/filter bar within the panel.
 - GNOME 43 and earlier (ESM not supported; too much divergence).
+
+
+
+chilling Aleppo niceties
